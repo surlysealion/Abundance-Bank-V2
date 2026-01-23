@@ -1,12 +1,23 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import MainTabNavigator from "@/navigation/MainTabNavigator";
-import ModalScreen from "@/screens/ModalScreen";
 import { useScreenOptions } from "@/hooks/useScreenOptions";
 
+import HomeScreen from "@/screens/HomeScreen";
+import PurchaseScreen from "@/screens/PurchaseScreen";
+import AllPurchasesScreen from "@/screens/AllPurchasesScreen";
+import SendMoneyScreen from "@/screens/SendMoneyScreen";
+import PayBillsScreen from "@/screens/PayBillsScreen";
+import DepositScreen from "@/screens/DepositScreen";
+import SettingsScreen from "@/screens/SettingsScreen";
+
 export type RootStackParamList = {
-  Main: undefined;
-  Modal: undefined;
+  Home: undefined;
+  Purchase: undefined;
+  AllPurchases: undefined;
+  SendMoney: undefined;
+  PayBills: undefined;
+  Deposit: undefined;
+  Settings: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -17,16 +28,56 @@ export default function RootStackNavigator() {
   return (
     <Stack.Navigator screenOptions={screenOptions}>
       <Stack.Screen
-        name="Main"
-        component={MainTabNavigator}
+        name="Home"
+        component={HomeScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="Modal"
-        component={ModalScreen}
+        name="Purchase"
+        component={PurchaseScreen}
         options={{
+          headerTitle: "Purchase",
           presentation: "modal",
-          headerTitle: "Modal",
+        }}
+      />
+      <Stack.Screen
+        name="AllPurchases"
+        component={AllPurchasesScreen}
+        options={{
+          headerTitle: "Purchases",
+          presentation: "modal",
+        }}
+      />
+      <Stack.Screen
+        name="SendMoney"
+        component={SendMoneyScreen}
+        options={{
+          headerTitle: "Send Money",
+          presentation: "modal",
+        }}
+      />
+      <Stack.Screen
+        name="PayBills"
+        component={PayBillsScreen}
+        options={{
+          headerTitle: "Pay Bills",
+          presentation: "modal",
+        }}
+      />
+      <Stack.Screen
+        name="Deposit"
+        component={DepositScreen}
+        options={{
+          headerTitle: "Deposit Money",
+          presentation: "modal",
+        }}
+      />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{
+          headerTitle: "Settings",
+          presentation: "modal",
         }}
       />
     </Stack.Navigator>
