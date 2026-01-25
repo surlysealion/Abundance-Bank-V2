@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   balanceCard: {
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.lg,
-    padding: Spacing.xl,
+    padding: Spacing.xl * 1.5,
     borderRadius: BorderRadius.md,
     alignItems: "center",
   },
