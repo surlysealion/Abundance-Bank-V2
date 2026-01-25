@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { StyleSheet, View, Dimensions } from "react-native";
 import ConfettiCannon from "react-native-confetti-cannon";
-import * as Haptics from "expo-haptics";
 
 interface ConfettiOverlayProps {
   visible: boolean;
@@ -16,7 +15,6 @@ export function ConfettiOverlay({ visible, onComplete }: ConfettiOverlayProps) {
   useEffect(() => {
     if (visible && confettiRef.current) {
       confettiRef.current.start();
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
   }, [visible]);
 

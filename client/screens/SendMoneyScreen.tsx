@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import * as Haptics from "expo-haptics";
 
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 import { Input } from "@/components/Input";
@@ -70,6 +71,7 @@ export default function SendMoneyScreen() {
         accountId,
       });
 
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setShowConfetti(true);
     } catch (error) {
       console.error(error);

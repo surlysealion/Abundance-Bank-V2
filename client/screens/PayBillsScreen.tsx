@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
 
 import { KeyboardAwareScrollViewCompat } from "@/components/KeyboardAwareScrollViewCompat";
 import { ThemedText } from "@/components/ThemedText";
@@ -94,6 +95,7 @@ export default function PayBillsScreen() {
         accountId,
       });
 
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setShowConfetti(true);
     } catch (error) {
       console.error(error);
