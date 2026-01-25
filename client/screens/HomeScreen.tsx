@@ -138,14 +138,6 @@ export default function HomeScreen() {
 
       <Pressable onPress={handleLogoPress} style={styles.logoContainer}>
         <Image source={logoSource} style={styles.logo} resizeMode="contain" />
-        <View
-          style={[
-            styles.editBadge,
-            { backgroundColor: theme.accent },
-          ]}
-        >
-          <Feather name="camera" size={12} color="#FFFFFF" />
-        </View>
       </Pressable>
 
       <ThemedText
@@ -268,16 +260,6 @@ const styles = StyleSheet.create({
     width: 180,
     height: 120,
     borderRadius: BorderRadius.sm,
-  },
-  editBadge: {
-    position: "absolute",
-    bottom: -8,
-    right: -8,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
   },
   bankName: {
     fontSize: 32,
