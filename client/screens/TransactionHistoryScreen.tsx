@@ -183,12 +183,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   balanceLabel: {
-    fontSize: 21,
+    fontSize: 14,
     color: "rgba(255, 255, 255, 0.8)",
-    marginBottom: Spacing.sm,
+    marginBottom: Spacing.xs,
   },
   balanceAmount: {
-    fontSize: 48,
+    fontSize: 32,
     fontWeight: "700",
     color: "#FFFFFF",
   },
