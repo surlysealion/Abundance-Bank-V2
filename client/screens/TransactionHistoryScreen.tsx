@@ -149,6 +149,7 @@ export default function TransactionHistoryScreen() {
             },
           ]}
         >
+          <ThemedText style={styles.balanceLabel}>Current Balance</ThemedText>
           <ThemedText style={styles.balanceAmount}>
             {formatCurrency(account.balance)}
           </ThemedText>
@@ -177,13 +178,17 @@ const styles = StyleSheet.create({
   balanceCard: {
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.lg,
-    padding: Spacing.xl * 1.5,
+    padding: Spacing.xl,
     borderRadius: BorderRadius.md,
     alignItems: "center",
   },
+  balanceLabel: {
+    fontSize: 14,
+    color: "rgba(255, 255, 255, 0.8)",
+    marginBottom: Spacing.xs,
+  },
   balanceAmount: {
     fontSize: 32,
-    lineHeight: 64,
     fontWeight: "700",
     color: "#FFFFFF",
   },
