@@ -183,6 +183,7 @@ const styles = StyleSheet.create({
   },
   balanceAmount: {
     fontSize: 32,
+    lineHeight: 64,
     fontWeight: "700",
     color: "#FFFFFF",
   },
