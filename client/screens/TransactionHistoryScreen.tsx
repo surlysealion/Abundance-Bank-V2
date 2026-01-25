@@ -191,6 +191,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "700",
     color: "#FFFFFF",
+    lineHeight: 64,
   },
   listContent: {
     paddingHorizontal: Spacing.lg,
