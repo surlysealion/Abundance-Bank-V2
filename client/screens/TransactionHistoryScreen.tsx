@@ -178,17 +178,17 @@ const styles = StyleSheet.create({
   balanceCard: {
     marginHorizontal: Spacing.lg,
     marginBottom: Spacing.lg,
-    padding: Spacing.xl,
+    padding: Spacing.xl * 1.5,
     borderRadius: BorderRadius.md,
     alignItems: "center",
   },
   balanceLabel: {
-    fontSize: 14,
+    fontSize: 21,
     color: "rgba(255, 255, 255, 0.8)",
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.sm,
   },
   balanceAmount: {
-    fontSize: 32,
+    fontSize: 48,
     fontWeight: "700",
     color: "#FFFFFF",
   },
