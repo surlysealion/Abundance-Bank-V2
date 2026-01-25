@@ -25,6 +25,7 @@ import { RootStackParamList } from "@/navigation/RootStackNavigator";
 import {
   getAccounts,
   addPurchase,
+  addTransaction,
   updateAccount,
   Account,
 } from "@/lib/storage";
@@ -91,6 +92,13 @@ export default function PurchaseScreen() {
         amount: parsedAmount,
         accountId,
         imageUri,
+      });
+
+      await addTransaction({
+        type: "purchase",
+        description: description.trim(),
+        amount: parsedAmount,
+        accountId,
       });
 
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
