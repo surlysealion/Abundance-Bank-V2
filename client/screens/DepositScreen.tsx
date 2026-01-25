@@ -301,7 +301,7 @@ export default function DepositScreen() {
 
         <PrimaryButton
           onPress={handleDeposit}
-          disabled={!isValid}
+          disabled={!isValid || loading || showConfetti}
           loading={loading}
           testID="button-deposit"
         >

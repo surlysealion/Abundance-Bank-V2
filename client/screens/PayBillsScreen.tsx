@@ -189,7 +189,7 @@ export default function PayBillsScreen() {
 
         <PrimaryButton
           onPress={handlePayBill}
-          disabled={!isValid}
+          disabled={!isValid || loading || showConfetti}
           loading={loading}
           testID="button-pay-bill"
         >

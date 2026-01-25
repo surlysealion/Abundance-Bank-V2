@@ -130,7 +130,7 @@ export default function SendMoneyScreen() {
 
         <PrimaryButton
           onPress={handleSend}
-          disabled={!isValid}
+          disabled={!isValid || loading || showConfetti}
           loading={loading}
           testID="button-send"
         >

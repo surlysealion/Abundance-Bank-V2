@@ -191,7 +191,7 @@ export default function PurchaseScreen() {
 
         <PrimaryButton
           onPress={handlePay}
-          disabled={!isValid}
+          disabled={!isValid || loading || showConfetti}
           loading={loading}
           testID="button-pay"
         >
