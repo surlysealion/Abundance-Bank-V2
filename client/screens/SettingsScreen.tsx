@@ -107,7 +107,7 @@ export default function SettingsScreen() {
         </ThemedText>
 
         <View style={styles.avatarRow}>
-          <Pressable onPress={handleAvatarChange} style={styles.avatarContainer}>
+          <Pressable onPress={handleAvatarChange}>
             <Image
               source={
                 settings.avatarUri
@@ -116,9 +116,6 @@ export default function SettingsScreen() {
               }
               style={styles.avatar}
             />
-            <View style={[styles.avatarEditBadge, { backgroundColor: theme.primary }]}>
-              <Feather name="camera" size={12} color="#FFFFFF" />
-            </View>
           </Pressable>
           <View style={styles.avatarInfo}>
             <ThemedText type="h4">{settings.username}</ThemedText>
