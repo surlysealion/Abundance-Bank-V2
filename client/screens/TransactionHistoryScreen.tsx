@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   balanceLabel: {
     fontSize: 14,
     color: "rgba(255, 255, 255, 0.8)",
-    marginBottom: Spacing.xs * 1.5,
+    marginBottom: Spacing.xs,
   },
   balanceAmount: {
     fontSize: 32,
