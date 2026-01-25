@@ -36,6 +36,21 @@ export default function SettingsScreen() {
     setUsername(loadedSettings.username);
   };
 
+  const handleAvatarChange = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    });
+
+    if (!result.canceled && result.assets[0]) {
+      const newSettings = await updateSettings({ avatarUri: result.assets[0].uri });
+      setSettings(newSettings);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
+  };
+
   const handleLogoChange = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
@@ -92,10 +107,19 @@ export default function SettingsScreen() {
         </ThemedText>
 
         <View style={styles.avatarRow}>
-          <Image
-            source={require("../../assets/images/avatar-default.png")}
-            style={styles.avatar}
-          />
+          <Pressable onPress={handleAvatarChange} style={styles.avatarContainer}>
+            <Image
+              source={
+                settings.avatarUri
+                  ? { uri: settings.avatarUri }
+                  : require("../../assets/images/avatar-default.png")
+              }
+              style={styles.avatar}
+            />
+            <View style={[styles.avatarEditBadge, { backgroundColor: theme.primary }]}>
+              <Feather name="camera" size={12} color="#FFFFFF" />
+            </View>
+          </Pressable>
           <View style={styles.avatarInfo}>
             <ThemedText type="h4">{settings.username}</ThemedText>
             <ThemedText style={{ color: theme.textSecondary }}>
@@ -177,11 +201,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: Spacing.xl,
   },
+  avatarContainer: {
+    position: "relative",
+    marginRight: Spacing.lg,
+  },
   avatar: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    marginRight: Spacing.lg,
+  },
+  avatarEditBadge: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
   },
   avatarInfo: {
     flex: 1,

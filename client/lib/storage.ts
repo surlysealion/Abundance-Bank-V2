@@ -43,6 +43,7 @@ export interface AutoDeposit {
 export interface AppSettings {
   username: string;
   logoUri?: string;
+  avatarUri?: string;
 }
 
 const KEYS = {
