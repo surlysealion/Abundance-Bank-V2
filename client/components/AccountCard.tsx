@@ -70,7 +70,7 @@ export function AccountCard({ name, type, balance, onPress }: AccountCardProps) 
         >
           <Feather name={getIcon()} size={20} color={theme.primary} />
         </View>
-        <ThemedText type="small" style={{ color: "#FFFFFF", fontWeight: "500" }}>
+        <ThemedText type="body" style={{ color: theme.textSecondary }}>
           {name}
         </ThemedText>
       </View>
