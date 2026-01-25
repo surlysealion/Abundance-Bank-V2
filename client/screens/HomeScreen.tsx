@@ -190,6 +190,12 @@ export default function HomeScreen() {
             name={account.name}
             type={account.type}
             balance={account.balance}
+            onPress={() =>
+              navigation.navigate("TransactionHistory", {
+                accountId: account.id,
+                accountName: account.name,
+              })
+            }
           />
         ))}
       </View>
