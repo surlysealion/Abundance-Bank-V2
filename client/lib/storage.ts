@@ -44,6 +44,7 @@ export interface AppSettings {
   username: string;
   logoUri?: string;
   avatarUri?: string;
+  bankName?: string;
 }
 
 const KEYS = {

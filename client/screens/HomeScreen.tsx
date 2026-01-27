@@ -50,6 +50,8 @@ export default function HomeScreen() {
   const [settings, setSettings] = useState<AppSettings>({ username: "Abundant One" });
   const [isEditingName, setIsEditingName] = useState(false);
   const [editedName, setEditedName] = useState("");
+  const [isEditingBankName, setIsEditingBankName] = useState(false);
+  const [editedBankName, setEditedBankName] = useState("");
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
@@ -71,6 +73,7 @@ export default function HomeScreen() {
     setAccounts(loadedAccounts);
     setSettings(loadedSettings);
     setEditedName(loadedSettings.username);
+    setEditedBankName(loadedSettings.bankName || "Abundance Bank");
   };
 
   const formatDate = () => {
@@ -109,6 +112,19 @@ export default function HomeScreen() {
     setIsEditingName(false);
   };
 
+  const handleBankNamePress = () => {
+    setEditedBankName(settings.bankName || "Abundance Bank");
+    setIsEditingBankName(true);
+  };
+
+  const handleBankNameSubmit = async () => {
+    if (editedBankName.trim()) {
+      const newSettings = await updateSettings({ bankName: editedBankName.trim() });
+      setSettings(newSettings);
+    }
+    setIsEditingBankName(false);
+  };
+
   if (!fontsLoaded && !fontError) {
     return null;
   }
@@ -140,14 +156,35 @@ export default function HomeScreen() {
         <Image source={logoSource} style={styles.logo} resizeMode="contain" />
       </Pressable>
 
-      <ThemedText
-        style={[
-          styles.bankName,
-          { fontFamily: "Montserrat_600SemiBold", color: theme.primary },
-        ]}
-      >
-        Abundance Bank
-      </ThemedText>
+      {isEditingBankName ? (
+        <TextInput
+          style={[
+            styles.bankNameInput,
+            {
+              color: theme.primary,
+              borderColor: theme.primary,
+              fontFamily: "Montserrat_600SemiBold",
+            },
+          ]}
+          value={editedBankName}
+          onChangeText={setEditedBankName}
+          onBlur={handleBankNameSubmit}
+          onSubmitEditing={handleBankNameSubmit}
+          autoFocus
+          selectTextOnFocus
+        />
+      ) : (
+        <Pressable onPress={handleBankNamePress}>
+          <ThemedText
+            style={[
+              styles.bankName,
+              { fontFamily: "Montserrat_600SemiBold", color: theme.primary },
+            ]}
+          >
+            {settings.bankName || "Abundance Bank"}
+          </ThemedText>
+        </Pressable>
+      )}
 
       {isEditingName ? (
         <TextInput
@@ -272,6 +309,16 @@ const styles = StyleSheet.create({
     lineHeight: 40,
     textAlign: "center",
     marginTop: Spacing.xl,
+  },
+  bankNameInput: {
+    fontSize: 32,
+    lineHeight: 40,
+    textAlign: "center",
+    marginTop: Spacing.xl,
+    borderBottomWidth: 2,
+    paddingVertical: Spacing.xs,
+    alignSelf: "center",
+    minWidth: 200,
   },
   welcome: {
     fontSize: 17,
