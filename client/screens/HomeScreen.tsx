@@ -146,7 +146,7 @@ export default function HomeScreen() {
           { fontFamily: "Montserrat_600SemiBold", color: theme.primary },
         ]}
       >
-        The Bank
+        Abundance Bank
       </ThemedText>
 
       {isEditingName ? (
