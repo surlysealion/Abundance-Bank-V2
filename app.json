@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Abundance Bank",
-    "slug": "abundance-bank",
+    "slug": "abundance-bank-v2",
     "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.letloosegames.abundancebank"
+      "bundleIdentifier": "com.letloosegames.abundancebankv2"
     },
     "android": {
       "adaptiveIcon": {
